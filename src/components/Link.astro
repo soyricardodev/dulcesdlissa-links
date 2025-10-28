@@ -1,0 +1,61 @@
+---
+interface Props {
+  href: string;
+  label: string;
+}
+
+const { href, label } = Astro.props as Props;
+---
+
+<a href={href}>
+  <slot name="icon" />
+
+  <span>{label}</span>
+</a>
+
+<style>
+  a {
+    /* Boton 1 */
+
+    /* Auto layout */
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    padding: 13.1792px 82.3699px;
+    gap: 10.98px;
+
+    width: 323.99px;
+    height: 58.21px;
+
+    background: #c7747f;
+    box-shadow: inset 0px 4.39306px 4.39306px rgba(0, 0, 0, 0.25);
+    border-radius: 32.948px;
+
+    /* Inside auto layout */
+    flex: none;
+    order: 0;
+    flex-grow: 0;
+  }
+
+  a span {
+    /* WhatsApp */
+
+    width: 106px;
+    height: 20px;
+
+    font-style: normal;
+    font-weight: 400;
+    font-size: 21.9653px;
+    line-height: 19px;
+    /* identical to box height, or 88% */
+    letter-spacing: -0.158173px;
+
+    color: #ffffff;
+
+    /* Inside auto layout */
+    flex: none;
+    order: 1;
+    flex-grow: 0;
+  }
+</style>

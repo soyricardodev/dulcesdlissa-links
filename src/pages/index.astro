@@ -1,11 +1,86 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import Layout from "../layouts/Layout.astro";
+import { Image } from "astro:assets";
+import logo from "../assets/logo.png";
+import Link from "../components/Link.astro";
+import Whatsapp from "../components/icons/Whatsapp.astro";
+import Tiktok from "../components/icons/Tiktok.astro";
+import MapPin from "../components/icons/MapPin.astro";
+import Instagram from "../components/icons/Instagram.astro";
 ---
 
 <Layout>
-	<Welcome />
+	<div class="flex flex-col items-center justify-center gap-5">
+		<Image
+			id="logo"
+			src={logo}
+			alt="Logo de Dulcesdlissa"
+			width={199}
+			height={199}
+			loading="eager"
+		/>
+
+		<div class="links-section">
+			<Link
+				href="https://api.whatsapp.com/send?phone=584244182344"
+				label="Whatsapp"
+			>
+				<span slot="icon">
+					<Whatsapp />
+				</span>
+			</Link>
+			<Link href="https://tiktok.com/@dulces.dlissa" label="Tik Tok">
+				<span slot="icon"><Tiktok /></span>
+			</Link>
+			<Link href="https://maps.app.goo.gl/XqpTgWqK8F5RFCU16" label="Ubicación">
+				<span slot="icon"><MapPin /></span>
+			</Link>
+			<Link href="https://instagram/dulcesdlissa" label="Instagram">
+				<span slot="icon"><Instagram /></span>
+			</Link>
+		</div>
+	</div>
 </Layout>
+
+<style>
+	.main-section {
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		align-items: center;
+	}
+
+	.links-section {
+		/* Botones de Accion */
+
+		/* Auto layout */
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		align-items: center;
+		padding: 35.1445px 10.9827px;
+		gap: 27.46px;
+
+		width: 450.29px;
+		max-width: 549.13px;
+		height: 380px;
+
+		/* Inside auto layout */
+		flex: none;
+		order: 1;
+		flex-grow: 0;
+	}
+
+	#logo {
+		border-radius: 9999px;
+
+		flex: none;
+		order: 0;
+		flex-grow: 0;
+
+		box-shadow: 4px 4px 12px 1px #9e505b;
+
+		width: 199px;
+		height: 199px;
+	}
+</style>
